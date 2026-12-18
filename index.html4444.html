@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2: Module 2, Unit 5b (pp. 50–51) — Party & Yummy Chocolate!</title>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 50%, #FFF8E1 100%);
+    --card-bg: #FFFFFF;
+    --border-soft: #6C7A89;
+    --text-dark: #2C3E50;
+    --text-muted: #5C6F82;
+    --pastel-pink: #F8BBD0;
+    --pastel-blue: #BBDEFB;
+    --pastel-mint: #C8E6C9;
+    --pastel-yellow: #FFF9C4;
+    --pastel-lavender: #E1BEE7;
+    --pastel-peach: #FFE0B2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text-dark);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 980px;
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: 0 14px 35px rgba(44, 62, 80, 0.12);
+    border: 4px solid var(--border-soft);
+    overflow: hidden;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(90deg, #F8BBD0 0%, #FFE0B2 50%, #D1C4E9 100%);
+    color: var(--text-dark);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 4px solid var(--border-soft);
+  }
+
+  .title-block h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #2C3E50;
+    letter-spacing: 0.3px;
+  }
+
+  .title-block p {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #4A5568;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .star-badge {
+    background: #FFF9C4;
+    color: #2C3E50;
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 3px solid var(--border-soft);
+    box-shadow: 0 3px 0 rgba(108, 122, 137, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    cursor: pointer;
+    font-weight: 800;
+    border: 3px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 9px 15px;
+    font-size: 0.98rem;
+    box-shadow: 0 3px 0 rgba(108, 122, 137, 0.35);
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dark);
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 rgba(108, 122, 137, 0.35);
+  }
+
+  .btn-music {
+    background: #C8E6C9;
+  }
+
+  .btn-music.off {
+    background: #ECEFF1;
+    color: #607D8B;
+  }
+
+  .btn-cheat {
+    background: #BBDEFB;
+  }
+
+  .btn-cert {
+    background: #FFF9C4;
+  }
+
+  .btn-cert.locked {
+    background: #ECEFF1;
+    color: #78909C;
+  }
+
+  /* Progress Bar */
+  .progress-bar-wrap {
+    background: #F4F6F9;
+    padding: 10px 24px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px solid #D5DCE4;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 20px;
+    background: #E2E8F0;
+    border-radius: 12px;
+    border: 2px solid var(--border-soft);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #A5D6A7, #FFF59D, #FFCC80);
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: #4A5568;
+  }
+
+  /* Navigation Tabs */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: #EEF2F7;
+    padding: 10px;
+    gap: 8px;
+    justify-content: center;
+    border-bottom: 3px solid #D5DCE4;
+  }
+
+  .tab-btn {
+    background: #FFFFFF;
+    color: #34495E;
+    border: 2px solid #95A5A6;
+    border-radius: 14px;
+    padding: 9px 15px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab-btn:hover {
+    background: #E3F2FD;
+  }
+
+  .tab-btn.active {
+    background: #D1C4E9;
+    color: #2C3E50;
+    border-color: var(--border-soft);
+    font-weight: 800;
+    transform: scale(1.03);
+  }
+
+  /* Main Area */
+  main {
+    padding: 24px;
+    min-height: 470px;
+    background: #FAFBFD;
+  }
+
+  .game-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .game-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .game-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .game-header h2 {
+    font-size: 1.65rem;
+    color: #5E548E;
+    margin-bottom: 6px;
+  }
+
+  .game-header p {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* Game 1: Party Menu (Ex. 1 & 2 p. 50) */
+  .story-box {
+    background: #F1F8E9;
+    border: 3px solid #A5D6A7;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  .party-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 14px;
+  }
+
+  .party-card {
+    background: #FFFFFF;
+    border: 3px solid #B0BEC5;
+    border-radius: 20px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(176, 190, 197, 0.5);
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  .party-card:hover {
+    transform: translateY(-3px);
+    background: #FFFDE7;
+  }
+
+  .party-card.selected {
+    background: #DCEDC8;
+    border-color: #689F38;
+  }
+
+  .party-card.wrong {
+    background: #FFEBEE;
+    border-color: #E57373;
+    animation: shake 0.35s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+
+  .emoji-huge {
+    font-size: 3.8rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Game 2: Polite Picnic (Ex. 3 p. 50) */
+  .stage-card {
+    background: #FFFFFF;
+    border: 3px solid #B0BEC5;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.06);
+  }
+
+  .dialogue-bubble {
+    background: #E3F2FD;
+    border: 3px solid #90CAF9;
+    border-radius: 18px;
+    padding: 16px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2C3E50;
+    margin: 14px 0;
+  }
+
+  .options-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .opt-btn {
+    background: #FFF9C4;
+    color: #2C3E50;
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 14px 20px;
+    border: 3px solid #B0BEC5;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(176, 190, 197, 0.5);
+    transition: background 0.15s;
+  }
+
+  .opt-btn:hover {
+    background: #FFF59D;
+  }
+
+  .opt-btn.correct {
+    background: #C8E6C9;
+    border-color: #66BB6A;
+  }
+
+  .opt-btn.wrong {
+    background: #FFCDD2;
+    border-color: #E57373;
+    color: #4A1C1C;
+  }
+
+  /* Game 3: Song Builder (Ex. 4 p. 51) */
+  .song-box {
+    background: linear-gradient(135deg, #FCE4EC, #FFF3E0);
+    color: #2C3E50;
+    border: 3px solid #F48FB1;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.06);
+  }
+
+  .song-verse {
+    font-size: 1.38rem;
+    font-weight: 800;
+    line-height: 1.55;
+    margin: 14px 0;
+    color: #37474F;
+  }
+
+  .blank-pill {
+    display: inline-block;
+    min-width: 130px;
+    padding: 4px 12px;
+    background: #FFF9C4;
+    color: #2C3E50;
+    border-radius: 12px;
+    border: 2px dashed #78909C;
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* Game 4: Do you like...? Survey (Ex. 5a p. 51) */
+  .survey-face {
+    font-size: 4.5rem;
+    margin-bottom: 8px;
+  }
+
+  /* Game 5: He/She likes vs doesn't like (Ex. 5b p. 51) */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .word-chip {
+    background: #E1BEE7;
+    color: #2C3E50;
+    border: 3px solid #9575CD;
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-size: 1.18rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(149, 117, 205, 0.4);
+  }
+
+  .word-chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .built-sentence {
+    min-height: 54px;
+    background: #F3E5F5;
+    border: 3px dashed #9575CD;
+    border-radius: 16px;
+    padding: 12px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #2C3E50;
+    margin: 14px 0;
+  }
+
+  .feedback {
+    text-align: center;
+    font-size: 1.28rem;
+    font-weight: 800;
+    margin-top: 16px;
+    min-height: 36px;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 62, 80, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #FFFFFF;
+    border: 4px solid var(--border-soft);
+    border-radius: 26px;
+    max-width: 750px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 18px 45px rgba(44, 62, 80, 0.25);
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #FFCDD2;
+    color: #2C3E50;
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 1.02rem;
+  }
+
+  .cheat-table th, .cheat-table td {
+    border: 2px solid #B0BEC5;
+    padding: 9px;
+    text-align: left;
+  }
+
+  .cheat-table th {
+    background: #FFF9C4;
+    font-weight: 800;
+  }
+
+  .cheat-card {
+    background: #E3F2FD;
+    border: 2px solid #90CAF9;
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  /* Certificate */
+  .cert-frame {
+    background: linear-gradient(135deg, #FFFDE7 0%, #FCE4EC 50%, #E8F5E9 100%);
+    border: 8px double #B39DDB;
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .cert-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #5E548E;
+    margin-bottom: 6px;
+  }
+
+  .cert-input {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid var(--border-soft);
+    background: transparent;
+    color: #4A5568;
+    padding: 6px 12px;
+    margin: 12px 0;
+    width: 85%;
+    max-width: 400px;
+  }
+
+  .threshold-selector {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 700;
+  }
+
+  .threshold-selector select {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border-soft);
+    font-weight: 800;
+    font-size: 1rem;
+    background: #FFF9C4;
+    color: #2C3E50;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certModal, #certModal * { visibility: visible; }
+    #certModal { position: absolute; inset: 0; background: #FFF; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>🎉 Spotlight 2: Lovely Party!</h1>
+      <p>Module 2, Unit 5b • Страницы 50–51</p>
+    </div>
+    <div class="controls">
+      <div class="star-badge">⭐ <span id="starCount">0</span></div>
+      <button class="btn btn-music off" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-cert locked" id="certBtn" onclick="tryOpenCert()">🏆 Сертификат</button>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <span class="progress-text">До сертификата:</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-text"><span id="curStarsText">0</span> / <span id="targetStarsText">200</span> ⭐</span>
+  </div>
+
+  <nav>
+    <button class="tab-btn active" onclick="switchTab(0)">1. 🥳 Угощения на празднике</button>
+    <button class="tab-btn" onclick="switchTab(1)">2. 🧺 Вежливый пикник</button>
+    <button class="tab-btn" onclick="switchTab(2)">3. 🎶 Песенка «Chocolate»</button>
+    <button class="tab-btn" onclick="switchTab(3)">4. 😋 Yummy или Yuk?</button>
+    <button class="tab-btn" onclick="switchTab(4)">5. 🗣️ Рассказ о друге</button>
+  </nav>
+
+  <main>
+    <!-- GAME 1: Ex. 1 & 2 p. 50 -->
+    <section class="game-section active" id="game0">
+      <div class="game-header">
+        <h2>Игра 1: Чем угощают на празднике? (+30 ⭐)</h2>
+        <p>Прочитай и послушай диалог Лулу и Ларри (упр. 1–2, стр. 50) и выбери ВСЕ 4 угощения с праздника!</p>
+      </div>
+      <div class="story-box">
+        <b>1 Lulu:</b> This is a lovely party! Mmm, burgers! I like burgers!<br>
+        <b>2 Lulu:</b> Chips too! Yummy! I like chips!<br>
+        <b>Larry:</b> Look, Lulu! Sandwiches! — <b>Lulu:</b> Thank you, Larry!<br>
+        <b>3 Lulu:</b> Oh, bananas! Thank you, Chuckles! I like bananas too!<br>
+        <div style="margin-top:10px;">
+          <button class="btn btn-music" onclick="speakText('This is a lovely party! Mmm, burgers! Chips too! Sandwiches! Oh, bananas!')">🔊 Послушать диалог</button>
+        </div>
+      </div>
+      <div class="party-grid" id="g1Grid"></div>
+      <div class="feedback" id="g1Feedback"></div>
+    </section>
+
+    <!-- GAME 2: Ex. 3 p. 50 -->
+    <section class="game-section" id="game1">
+      <div class="game-header">
+        <h2>Игра 2: Вежливый пикник с одноклассниками (+20 ⭐)</h2>
+        <p>Угости друга или вежливо ответь на угощение (стр. 50, упр. 3)</p>
+      </div>
+      <div class="stage-card">
+        <div id="g2Emoji" style="font-size:4.5rem;">🍎</div>
+        <div class="dialogue-bubble" id="g2Prompt">— Have an apple!</div>
+        <button class="btn btn-cheat" onclick="speakText(g2Current.speak)">🔊 Озвучить реплику</button>
+        <div class="options-col" id="g2Options"></div>
+      </div>
+      <div class="feedback" id="g2Feedback"></div>
+    </section>
+
+    <!-- GAME 3: Ex. 4 p. 51 -->
+    <section class="game-section" id="game2">
+      <div class="game-header">
+        <h2>Игра 3: Спой песенку Няни Шайн! (+20 ⭐)</h2>
+        <p>Вставь пропущенное слово в песенку со страницы 51 (упр. 4)</p>
+      </div>
+      <div class="song-box">
+        <button class="btn btn-cert" onclick="speakText(g3Current.full)">🔊 Послушать строчку</button>
+        <div class="song-verse" id="g3Verse">Chocolate on a <span class="blank-pill">???</span></div>
+        <div class="options-row" id="g3Options"></div>
+      </div>
+      <div class="feedback" id="g3Feedback"></div>
+    </section>
+
+    <!-- GAME 4: Ex. 5a p. 51 -->
+    <section class="game-section" id="game3">
+      <div class="game-header">
+        <h2>Игра 4: Do you like...? Yummy или Yuk! (+20 ⭐)</h2>
+        <p>Посмотри на эмоцию героя и выбери правильный ответ (стр. 51, упр. 5a)</p>
+      </div>
+      <div class="stage-card">
+        <div class="survey-face" id="g4Face">😋🧀</div>
+        <div class="dialogue-bubble" id="g4Question">❓ Do you like cheese?</div>
+        <button class="btn btn-cheat" onclick="speakText(g4Current.q)">🔊 Послушать вопрос</button>
+        <div class="options-col" id="g4Options"></div>
+      </div>
+      <div class="feedback" id="g4Feedback"></div>
+    </section>
+
+    <!-- GAME 5: Ex. 5b p. 51 -->
+    <section class="game-section" id="game4">
+      <div class="game-header">
+        <h2>Игра 5: Расскажи классу, что он/она любит (+25 ⭐)</h2>
+        <p>Собери предложение по образцу из упражнения 5b на странице 51</p>
+      </div>
+      <div class="stage-card">
+        <div id="g5Prompt" style="font-size:1.25rem; font-weight:800; color:#5E548E;">👧 Девочка + ❤️ 🍫 (Она любит шоколад)</div>
+        <div class="built-sentence" id="g5Built">...</div>
+        <button class="btn btn-music" onclick="speakText(g5Current.en)">🔊 Послушать фразу</button>
+        <button class="btn btn-cert" onclick="resetG5()">🔄 Сбросить</button>
+        <div class="word-bank" id="g5Bank"></div>
+      </div>
+      <div class="feedback" id="g5Feedback"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Cheat Sheet Modal -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✕</button>
+    <h2 style="color:#5E548E; font-size:1.65rem; margin-bottom:10px;">📖 Шпаргалка: Unit 5b (стр. 50–51)</h2>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Слово / Фраза</th>
+          <th>Произношение</th>
+          <th>Перевод</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🎉 <b>a lovely party</b></td><td>э ла́вли па́ти</td><td>чудесный праздник</td></tr>
+        <tr><td>🍪 <b>a biscuit</b></td><td>э би́скит</td><td>печенье</td></tr>
+        <tr><td>🎂 <b>a cake</b></td><td>э кейк</td><td>торт / пирожное</td></tr>
+        <tr><td>🧀 <b>cheese</b></td><td>чиз</td><td>сыр</td></tr>
+        <tr><td>🥚 <b>eggs</b></td><td>эгз</td><td>яйца</td></tr>
+        <tr><td>😋 <b>Yummy!</b></td><td>я́ми!</td><td>Вкуснотища!</td></tr>
+        <tr><td>🤢 <b>Yuk!</b></td><td>як!</td><td>Фу! (невкусно)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cheat-card" style="background:#FFFDE7; border-color:#FFF59D;">
+      <h3 style="color:#795548;">🧺 Как угощать на пикнике (упр. 3):</h3>
+      • <b>Have an apple!</b> (Угощайся яблоком!) — <i>артикль <b>an</b> перед гласной (apple, egg, orange)</i>.<br>
+      • <b>Have a banana / a biscuit!</b> (Угощайся бананом / печеньем!) — <i>артикль <b>a</b> перед согласной</i>.<br>
+      • <b>Thank you very much.</b> — Большое спасибо.<br>
+      • <b>You are welcome.</b> — Пожалуйста (не за что).
+    </div>
+
+    <div class="cheat-card">
+      <h3 style="color:#37474F;">🗣️ Вопросы и ответы о любимой еде (упр. 5):</h3>
+      • <b>Do you like cheese?</b> — Ты любишь сыр?<br>
+      • <b>Yes, I do. Yummy!</b> — Да, люблю. Вкуснотища!<br>
+      • <b>No, I don't. Yuk!</b> — Нет, не люблю. Фу!<br>
+      • <b>He / She likes chocolate.</b> — Он / Она любит шоколад <i>(добавляем <b>-s</b> к like!)</i>.<br>
+      • <b>He / She doesn't like eggs.</b> — Он / Она не любит яйца.
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">✕</button>
+    <div class="cert-frame">
+      <div style="font-size:3.2rem;">🏆🎂🌟</div>
+      <div class="cert-title">СЕРТИФИКАТ ЧЕМПИОНА</div>
+      <p style="font-size:1.12rem; font-weight:700; color:#5D4037;">Spotlight 2 • Module 2, Unit 5b • Страницы 50–51</p>
+      <p style="margin-top:14px; font-weight:600;">Настоящим награждается:</p>
+      <input type="text" class="cert-input" id="studentName" placeholder="Введи имя ученика..." />
+      <p style="font-size:1.08rem; font-weight:700; margin-top:8px; color:#37474F;">
+        за отличное знание диалогов о празднике, песенки о шоколаде и фраз «I like / He likes»!
+      </p>
+      <div style="font-size:1.7rem; font-weight:800; margin:12px 0; color:#6D4C41;">
+        ⭐ Набрано звёзд: <span id="certStarsFinal">0</span> ⭐
+      </div>
+      <p style="font-size:0.95rem; font-weight:600; color:#607D8B;" id="certDate"></p>
+    </div>
+    <div class="threshold-selector no-print">
+      <label for="starThreshold">Порог звёзд:</label>
+      <select id="starThreshold" onchange="updateThreshold()">
+        <option value="100">100 ⭐ (Лёгкий)</option>
+        <option value="200" selected>200 ⭐ (Стандарт)</option>
+        <option value="300">300 ⭐ (Мастер)</option>
+      </select>
+      <button class="btn btn-music" onclick="window.print()">🖨️ Печать / PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- AUDIO & STATE ---
+  let stars = 0;
+  let threshold = 200;
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  let noteStep = 0;
+
+  const partyNotes = [
+    523.25, 523.25, 587.33, 523.25, 698.46, 659.25,
+    523.25, 523.25, 587.33, 523.25, 783.99, 698.46,
+    523.25, 523.25, 1046.50, 880.00, 698.46, 659.25, 587.33
+  ];
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, duration = 0.25, type = 'triangle', vol = 0.08) {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playWin() {
+    playTone(523.25, 0.12, 'sine', 0.16);
+    setTimeout(() => playTone(659.25, 0.12, 'sine', 0.16), 95);
+    setTimeout(() => playTone(783.99, 0.24, 'sine', 0.18), 190);
+  }
+
+  function playWrong() {
+    playTone(210, 0.18, 'sawtooth', 0.10);
+    setTimeout(() => playTone(165, 0.25, 'sawtooth', 0.10), 140);
+  }
+
+  function toggleMusic() {
+    const btn = document.getElementById('musicBtn');
+    if (musicPlaying) {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      btn.textContent = '🎵 Музыка: ВЫКЛ';
+      btn.classList.add('off');
+    } else {
+      initAudio();
+      musicPlaying = true;
+      btn.textContent = '🎶 Музыка: ВКЛ';
+      btn.classList.remove('off');
+      musicTimer = setInterval(() => {
+        if (!musicPlaying) return;
+        playTone(partyNotes[noteStep % partyNotes.length], 0.26, 'triangle', 0.06);
+        noteStep++;
+      }, 330);
+    }
+  }
+
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function addStars(n) {
+    stars += n;
+    document.getElementById('starCount').textContent = stars;
+    document.getElementById('curStarsText').textContent = stars;
+    const pct = Math.min(100, Math.round((stars / threshold) * 100));
+    document.getElementById('progressFill').style.width = pct + '%';
+
+    const certBtn = document.getElementById('certBtn');
+    if (stars >= threshold) {
+      certBtn.classList.remove('locked');
+      certBtn.innerHTML = '🏆 Открыть сертификат!';
+    }
+  }
+
+  function updateThreshold() {
+    threshold = parseInt(document.getElementById('starThreshold').value, 10);
+    document.getElementById('targetStarsText').textContent = threshold;
+    addStars(0);
+  }
+
+  function tryOpenCert() {
+    if (stars < threshold) {
+      playWrong();
+      alert(`Набери ещё ${threshold - stars} ⭐, чтобы получить сертификат!`);
+      return;
+    }
+    playWin();
+    document.getElementById('certStarsFinal').textContent = stars;
+    document.getElementById('certDate').textContent = 'Дата выдачи: ' + new Date().toLocaleDateString('ru-RU');
+    openModal('certModal');
+  }
+
+  function switchTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.game-section').forEach((s, i) => s.classList.toggle('active', i === idx));
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // --- GAME 1: Ex. 2 p. 50 ---
+  const partyItems = [
+    { id: 'a', word: 'sandwiches', emoji: '🥪', onParty: true },
+    { id: 'b', word: 'burgers', emoji: '🍔', onParty: true },
+    { id: 'c', word: 'apples', emoji: '🍎', onParty: false },
+    { id: 'd', word: 'chips', emoji: '🍟', onParty: true },
+    { id: 'e', word: 'bananas', emoji: '🍌', onParty: true }
+  ];
+  let foundParty = new Set();
+
+  function initG1() {
+    foundParty.clear();
+    document.getElementById('g1Feedback').textContent = 'Выбрано: 0 из 4 угощений';
+    const grid = document.getElementById('g1Grid');
+    grid.innerHTML = '';
+    partyItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'party-card';
+      card.innerHTML = `<span class="emoji-huge">${item.emoji}</span><div style="font-size:1.2rem; font-weight:800;">${item.id}) ${item.word}</div>`;
+      card.onclick = () => {
+        speakText(item.word);
+        if (item.onParty) {
+          if (!foundParty.has(item.id)) {
+            foundParty.add(item.id);
+            card.classList.add('selected');
+            playWin();
+            if (foundParty.size === 4) {
+              addStars(30);
+              document.getElementById('g1Feedback').innerHTML = '<span style="color:#388E3C;">🎉 Браво! Все 4 угощения найдены! +30 ⭐</span>';
+              setTimeout(initG1, 2200);
+            } else {
+              document.getElementById('g1Feedback').innerHTML = `<span style="color:#455A64;">✅ Верно! Найдено ${foundParty.size} из 4</span>`;
+            }
+          }
+        } else {
+          card.classList.add('wrong');
+          playWrong();
+          document.getElementById('g1Feedback').innerHTML = '<span style="color:#C62828;">❌ Яблок (apples) в этом диалоге не было!</span>';
+          setTimeout(() => card.classList.remove('wrong'), 500);
+        }
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  // --- GAME 2: Ex. 3 p. 50 ---
+  const politeTasks = [
+    {
+      emoji: '🍎',
+      prompt: 'Друг угощает тебя: «Have an apple!» Как вежливо поблагодарить?',
+      speak: 'Have an apple!',
+      correct: 'Thank you very much.',
+      options: ['Thank you very much.', 'You are welcome.', 'No, I don’t. Yuk!']
+    },
+    {
+      emoji: '🥪',
+      prompt: 'Тебе сказали: «Thank you very much.» Что нужно ответить?',
+      speak: 'Thank you very much.',
+      correct: 'You are welcome.',
+      options: ['Have a sandwich!', 'You are welcome.', 'My favourite food is chips.']
+    },
+    {
+      emoji: '🥚',
+      prompt: 'Как правильно угостить друга яйцом (egg)?',
+      speak: 'Have an egg!',
+      correct: 'Have an egg!',
+      options: ['Have a egg!', 'Have an egg!', 'Have eggs!']
+    },
+    {
+      emoji: '🍌',
+      prompt: 'Как правильно угостить друга бананом (banana)?',
+      speak: 'Have a banana!',
+      correct: 'Have a banana!',
+      options: ['Have an banana!', 'Have a banana!', 'Thank you very much.']
+    }
+  ];
+  let g2Idx = 0;
+  let g2Current = politeTasks[0];
+  let g2Locked = false;
+
+  function initG2() {
+    g2Locked = false;
+    g2Current = politeTasks[g2Idx % politeTasks.length];
+    document.getElementById('g2Emoji').textContent = g2Current.emoji;
+    document.getElementById('g2Prompt').textContent = g2Current.prompt;
+    document.getElementById('g2Feedback').textContent = '';
+
+    const opts = document.getElementById('g2Options');
+    opts.innerHTML = '';
+    g2Current.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (g2Locked) return;
+        speakText(opt);
+        if (opt === g2Current.correct) {
+          g2Locked = true;
+          btn.classList.add('correct');
+          playWin();
+          addStars(20);
+          document.getElementById('g2Feedback').innerHTML = '<span style="color:#388E3C;">🌟 Очень вежливо и правильно! +20 ⭐</span>';
+          g2Idx++;
+          setTimeout(initG2, 1500);
+        } else {
+          btn.classList.add('wrong');
+          playWrong();
+          document.getElementById('g2Feedback').innerHTML = '<span style="color:#C62828;">❌ Посмотри подсказку в шпаргалке!</span>';
+        }
+      };
+      opts.appendChild(btn);
+    });
+  }
+
+  // --- GAME 3: Ex. 4 p. 51 (Song) ---
+  const songLines = [
+    {
+      display: 'Yummy, yummy <span class="blank-pill">???</span>, That’s what I like!',
+      full: 'Yummy, yummy chocolate, That is what I like!',
+      correct: 'chocolate',
+      opts: ['chocolate', 'cheese', 'eggs']
+    },
+    {
+      display: 'Chocolate on a <span class="blank-pill">???</span>, Chocolate on a cake!',
+      full: 'Chocolate on a biscuit, Chocolate on a cake!',
+      correct: 'biscuit',
+      opts: ['burger', 'biscuit', 'banana']
+    },
+    {
+      display: 'Chocolate on a biscuit, Chocolate on a <span class="blank-pill">???</span>!',
+      full: 'Chocolate on a biscuit, Chocolate on a cake!',
+      correct: 'cake',
+      opts: ['chips', 'cake', 'sandwich']
+    },
+    {
+      display: 'I don’t like <span class="blank-pill">???</span>, And I don’t like cheese!',
+      full: 'I do not like eggs, And I do not like cheese!',
+      correct: 'eggs',
+      opts: ['apples', 'eggs', 'burgers']
+    },
+    {
+      display: 'And I don’t like <span class="blank-pill">???</span>! But yummy, yummy chocolate, Ooh, yes, please!',
+      full: 'And I do not like cheese! But yummy, yummy chocolate, Ooh, yes, please!',
+      correct: 'cheese',
+      opts: ['cheese', 'bananas', 'cake']
+    }
+  ];
+  let g3Idx = 0;
+  let g3Current = songLines[0];
+  let g3Locked = false;
+
+  function initG3() {
+    g3Locked = false;
+    g3Current = songLines[g3Idx % songLines.length];
+    document.getElementById('g3Verse').innerHTML = g3Current.display;
+    document.getElementById('g3Feedback').textContent = '';
+
+    const opts = document.getElementById('g3Options');
+    opts.innerHTML = '';
+    g3Current.opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (g3Locked) return;
+        if (opt === g3Current.correct) {
+          g3Locked = true;
+          btn.classList.add('correct');
+          document.getElementById('g3Verse').innerHTML = g3Current.full;
+          playWin();
+          speakText(g3Current.full);
+          addStars(20);
+          document.getElementById('g3Feedback').innerHTML = '<span style="color:#388E3C;">🎶 Отлично! Строчка спета! +20 ⭐</span>';
+          g3Idx++;
+          setTimeout(initG3, 1900);
+        } else {
+          btn.classList.add('wrong');
+          playWrong();
+          document.getElementById('g3Feedback').innerHTML = '<span style="color:#C62828;">❌ Не то слово! Попробуй ещё раз!</span>';
+        }
+      };
+      opts.appendChild(btn);
+    });
+  }
+
+  // --- GAME 4: Ex. 5a p. 51 ---
+  const surveyTasks = [
+    { face: '😋🧀', q: 'Do you like cheese?', correct: 'Yes, I do. Yummy!', opts: ['Yes, I do. Yummy!', 'No, I don’t. Yuk!', 'You are welcome.'] },
+    { face: '🤢🥚', q: 'Do you like eggs?', correct: 'No, I don’t. Yuk!', opts: ['Yes, I do. Yummy!', 'No, I don’t. Yuk!', 'Thank you very much.'] },
+    { face: '😋🎂', q: 'Do you like cake?', correct: 'Yes, I do. Yummy!', opts: ['No, I don’t. Yuk!', 'Yes, I do. Yummy!', 'Have a cake!'] },
+    { face: '🤢🍟', q: 'Do you like chips?', correct: 'No, I don’t. Yuk!', opts: ['Yes, I do. Yummy!', 'No, I don’t. Yuk!', 'Have an apple!'] }
+  ];
+  let g4Idx = 0;
+  let g4Current = surveyTasks[0];
+  let g4Locked = false;
+
+  function initG4() {
+    g4Locked = false;
+    g4Current = surveyTasks[g4Idx % surveyTasks.length];
+    document.getElementById('g4Face').textContent = g4Current.face;
+    document.getElementById('g4Question').textContent = '❓ ' + g4Current.q;
+    document.getElementById('g4Feedback').textContent = '';
+
+    const opts = document.getElementById('g4Options');
+    opts.innerHTML = '';
+    g4Current.opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (g4Locked) return;
+        speakText(opt);
+        if (opt === g4Current.correct) {
+          g4Locked = true;
+          btn.classList.add('correct');
+          playWin();
+          addStars(20);
+          document.getElementById('g4Feedback').innerHTML = '<span style="color:#388E3C;">😋 В точку! +20 ⭐</span>';
+          g4Idx++;
+          setTimeout(initG4, 1500);
+        } else {
+          btn.classList.add('wrong');
+          playWrong();
+          document.getElementById('g4Feedback').innerHTML = '<span style="color:#C62828;">❌ Посмотри на смайлик: 😋 = Yummy, 🤢 = Yuk!</span>';
+        }
+      };
+      opts.appendChild(btn);
+    });
+  }
+
+  // --- GAME 5: Ex. 5b p. 51 ---
+  const friendSentences = [
+    { hint: '👧 Она + ❤️ 🍫 (Она любит шоколад)', en: 'She likes chocolate.', words: ['She', 'likes', 'chocolate.'] },
+    { hint: '👦 Он + 💔 🧀 (Он не любит сыр)', en: "He doesn't like cheese.", words: ['He', "doesn't", 'like', 'cheese.'] },
+    { hint: '👦 Он + ❤️ 🍔 (Он любит бургеры)', en: 'He likes burgers.', words: ['He', 'likes', 'burgers.'] },
+    { hint: '👧 Она + 💔 🥚 (Она не любит яйца)', en: "She doesn't like eggs.", words: ['She', "doesn't", 'like', 'eggs.'] },
+    { hint: '👧 Она + ❤️ 🍪 (Она любит печенье)', en: 'She likes biscuits.', words: ['She', 'likes', 'biscuits.'] }
+  ];
+  let g5Idx = 0;
+  let g5Current = friendSentences[0];
+  let g5Chosen = [];
+
+  function initG5() {
+    g5Current = friendSentences[g5Idx % friendSentences.length];
+    g5Chosen = [];
+    document.getElementById('g5Prompt').textContent = g5Current.hint;
+    document.getElementById('g5Built').textContent = '...';
+    document.getElementById('g5Feedback').textContent = '';
+    renderG5Bank();
+  }
+
+  function resetG5() {
+    g5Chosen = [];
+    document.getElementById('g5Built').textContent = '...';
+    document.getElementById('g5Feedback').textContent = '';
+    renderG5Bank();
+  }
+
+  function renderG5Bank() {
+    const bank = document.getElementById('g5Bank');
+    bank.innerHTML = '';
+    const shuffled = [...g5Current.words].sort(() => Math.random() - 0.5);
+    shuffled.forEach(w => {
+      const chip = document.createElement('button');
+      chip.className = 'word-chip';
+      chip.textContent = w;
+      chip.onclick = () => {
+        chip.disabled = true;
+        g5Chosen.push(w);
+        document.getElementById('g5Built').textContent = g5Chosen.join(' ');
+        if (g5Chosen.length === g5Current.words.length) {
+          if (g5Chosen.join(' ') === g5Current.en) {
+            playWin();
+            speakText(g5Current.en);
+            addStars(25);
+            document.getElementById('g5Feedback').innerHTML = '<span style="color:#388E3C;">🏆 Отлично! Фраза составлена правильно! +25 ⭐</span>';
+            g5Idx++;
+            setTimeout(initG5, 1800);
+          } else {
+            playWrong();
+            document.getElementById('g5Feedback').innerHTML = '<span style="color:#C62828;">❌ Проверь порядок слов и нажми «Сбросить»!</span>';
+          }
+        }
+      };
+      bank.appendChild(chip);
+    });
+  }
+
+  // Initialize all games
+  initG1();
+  initG2();
+  initG3();
+  initG4();
+  initG5();
+</script>
+</body>
+</html>
